@@ -106,3 +106,111 @@ Preferred communication style: Simple, everyday language.
 **Session Management**
 - **connect-pg-simple** for PostgreSQL session storage (configured but not actively used)
 - Session infrastructure prepared for future authentication implementation
+
+## Running the App Locally
+
+### Prerequisites
+
+- **Node.js** version 20.x or higher
+- **npm** (comes with Node.js)
+- **OpenAI API key** (get one from https://platform.openai.com)
+
+### Setup Instructions
+
+1. **Download or Clone the Project**
+   ```bash
+   # If using git
+   git clone <repository-url>
+   cd <project-directory>
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set Up Environment Variables**
+   
+   Create a `.env` file in the root directory with the following variables:
+   ```env
+   # Required: Your OpenAI API key
+   OPENAI_API_KEY=your_openai_api_key_here
+   
+   # Required: Session secret (use any random string)
+   SESSION_SECRET=your_random_session_secret_here
+   
+   # Optional: Database URL (only needed if using PostgreSQL)
+   # DATABASE_URL=postgresql://user:password@host:port/database
+   ```
+
+   **Important Security Notes:**
+   - Never commit your `.env` file to version control
+   - Keep your `OPENAI_API_KEY` private
+   - Use a strong, random string for `SESSION_SECRET`
+
+4. **Run the Development Server**
+   ```bash
+   npm run dev
+   ```
+   
+   This command:
+   - Starts the Express backend server on port 5000
+   - Starts the Vite development server with hot module replacement
+   - Automatically opens your browser to http://localhost:5000
+
+5. **Access the Application**
+   
+   Open your browser and navigate to:
+   ```
+   http://localhost:5000
+   ```
+
+### Production Build
+
+To create an optimized production build:
+
+```bash
+# Build the frontend and backend
+npm run build
+
+# Start the production server
+npm start
+```
+
+The production server will run on port 5000 by default.
+
+### Available Scripts
+
+- `npm run dev` - Start development server with hot reload
+- `npm run build` - Build for production
+- `npm start` - Run production server
+- `npm run db:push` - Push database schema changes (if using PostgreSQL)
+- `npm run db:studio` - Open Drizzle Studio for database management
+
+### Troubleshooting
+
+**Port 5000 already in use:**
+- Stop any other applications using port 5000
+- Or modify the port in `server/index.ts`
+
+**OpenAI API errors:**
+- Verify your `OPENAI_API_KEY` is correct in `.env`
+- Check that you have credits available in your OpenAI account
+- Ensure the API key has permissions for chat completions
+
+**Dependencies not installing:**
+- Delete `node_modules` and `package-lock.json`
+- Run `npm install` again
+- Ensure you're using Node.js 20.x or higher
+
+### Environment-Specific Notes
+
+**Development Mode:**
+- Frontend runs with Vite dev server (HMR enabled)
+- Backend runs with TSX for TypeScript execution
+- Both servers communicate through Vite proxy configuration
+
+**Production Mode:**
+- Frontend is pre-built and served as static assets
+- Backend is bundled with esbuild for optimal performance
+- Single server serves both frontend and API endpoints
